@@ -1,0 +1,40 @@
+{
+  "namespace": "Ebay.Graph",
+  "module": "Ebay Graph",
+  "outer": "Ebay",
+  "graphql": {
+    "schema": "Tests/Fixtures/eBay_Graph.graphqls",
+    "path": "/graphql",
+    "scalars": {
+      "BigIntAsString": {"type": "string", "format": "int64"},
+      "CountryCode": {"type": "string", "format": "country"},
+      "DateTime": {"type": "string", "format": "date-time"},
+      "Decimal": {"type": "string", "format": "decimal"},
+      "Duration": {"type": "string", "format": "duration"},
+      "Epid": {"type": "string"},
+      "HttpOrHttpsUrl": {"type": "string", "format": "uri"},
+      "HttpsUrl": {"type": "string", "format": "uri"},
+      "IdempotencyKey": {"type": "string"},
+      "Invoicee": {"type": "string"},
+      "Long": {"type": "integer", "format": "int64"},
+      "Percentage": {"type": "integer"},
+      "Time": {"type": "string", "format": "time"}
+    }
+  },
+  "formatTypes": {
+    "country": {"type": "ISO.`3166`.`2`.Territory", "module": "ISO_3166_2", "json": "JSON_ISO_3166", "form": "Form_ISO_3166"},
+    "duration": {"type": "ISO.`8601`.`1`.Duration", "module": "ISO_8601_1", "json": "JSON_ISO_8601", "form": "Form_ISO_8601"},
+    "gtin": {
+      "type": "GS1.GeneralSpecificationsStandard.GTIN",
+      "module": "GS1_General_Specifications_Standard",
+      "json": "GS1_General_Specifications_Standard_JSON",
+      "form": "GS1_General_Specifications_Standard_Form"
+    }
+  },
+  "formats": {
+    "CreateListingGlobalProductIdentifiersInput": {"ean": "gtin", "upc": "gtin"},
+    "ListingGlobalProductIdentifiers": {"ean": "gtin", "upc": "gtin"},
+    "RelistListingGlobalProductIdentifiersInput": {"ean": "gtin", "upc": "gtin"},
+    "UpdateListingGlobalProductIdentifiersInput": {"ean": "gtin", "upc": "gtin"}
+  }
+}
