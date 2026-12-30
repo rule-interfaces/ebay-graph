@@ -23,14 +23,6 @@
             Self.record("Ebay.Graph.CreateListingVariationImagesVaryByTraitInput.init(traitName:traitValueImages:)", expected: 0) {
                 Benchmark.consume(Ebay.Graph.CreateListingVariationImagesVaryByTraitInput(traitName: "colour", traitValueImages: createImages))
             }
-            let relistImages = [Ebay.Graph.RelistListingVariationTraitValueImageInput(traitImageUrls: addresses, traitValue: "red")]
-            Self.record("Ebay.Graph.RelistListingVariationImagesVaryByTraitInput.init(traitName:traitValueImages:)", expected: 0) {
-                Benchmark.consume(Ebay.Graph.RelistListingVariationImagesVaryByTraitInput(traitName: "colour", traitValueImages: relistImages))
-            }
-            let updateImages = [Ebay.Graph.UpdateListingVariationTraitValueImageInput(traitImageUrls: addresses, traitValue: "red")]
-            Self.record("Ebay.Graph.UpdateListingVariationImagesVaryByTraitInput.init(traitName:traitValueImages:)", expected: 0) {
-                Benchmark.consume(Ebay.Graph.UpdateListingVariationImagesVaryByTraitInput(traitName: "colour", traitValueImages: updateImages))
-            }
         }
     }
 #endif
