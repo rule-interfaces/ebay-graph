@@ -10,10 +10,13 @@
     extension Ebay.Graph {
         public static func origin(in environment: Ebay.OAuth.Environment) -> IETF.RFC.`3986`.URI {
             switch environment {
-            case .production: IETF.RFC.`3986`.URI(unchecked: "https://graphqlapi.ebay.com")
-            case .sandbox: IETF.RFC.`3986`.URI(unchecked: "https://graphqlapi.sandbox.ebay.com")
+            case .production: production
+            case .sandbox: sandbox
             }
         }
+
+        private static let production = IETF.RFC.`3986`.URI(unchecked: "https://graphqlapi.ebay.com")
+        private static let sandbox = IETF.RFC.`3986`.URI(unchecked: "https://graphqlapi.sandbox.ebay.com")
 
         public static func client<Store>(
             for login: Ebay.OAuth,

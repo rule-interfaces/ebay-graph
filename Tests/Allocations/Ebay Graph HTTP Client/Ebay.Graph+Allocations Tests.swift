@@ -1,5 +1,6 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
+    import Clock_Concurrency
     import Ebay_Graph
     import Ebay_Graph_HTTP_Client
     import Ebay_OAuth
@@ -24,9 +25,9 @@
             let credential = login.credential(for: try .init("https://api.ebay.com/oauth/api_scope"))
             let site = try Ebay.Graph.Site("EBAY-NL")
 
-            Self.record("Ebay.Graph.origin(in:)", expected: 2) { Benchmark.consume(Ebay.Graph.origin(in: .sandbox)) }
+            Self.record("Ebay.Graph.origin(in:)", expected: 0) { Benchmark.consume(Ebay.Graph.origin(in: .sandbox)) }
             // CEILING: The token, the address and the marketplace are each a client around the one below.
-            Self.record("Ebay.Graph.client(for:by:on:over:)", expected: 17) {
+            Self.record("Ebay.Graph.client(for:by:on:over:)", expected: 15) {
                 Benchmark.consume(Ebay.Graph.client(for: login, by: credential, on: site, over: network))
             }
         }
