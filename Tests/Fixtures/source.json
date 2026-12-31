@@ -1,0 +1,11 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/eBay/listing-management-java-sdk/main/specs/eBay_Graph.graphqls",
+    "file": "Tests/Fixtures/eBay_Graph.graphqls"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/eBay/listing-management-java-sdk/main/LICENSE",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  }
+]
