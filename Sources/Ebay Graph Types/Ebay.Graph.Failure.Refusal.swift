@@ -34,13 +34,8 @@ extension Ebay.Graph.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
-        do throws(JSON.Error) {
-            try JSON.coder.serialize(.object([("errors", .array(errors.map(\.json)))]), into: &text)
-        } catch {
-            throw .unprintable
-        }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        let reply: JSON = .object([("errors", .array(errors.map(\.json)))])
+        buffer.content = reply.serialize(as: [Byte].self)
     }
 
     private static func errors(in content: [Byte]) -> [GraphQL.Error] {
