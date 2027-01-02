@@ -39,6 +39,10 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 `.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
+## Start
+
+**These calls can spend or move a user's money.** Buying: `commitToPurchase`, `makeOffer`, `acceptOffer`, `counterOffer`. Refunds: `processReturnRefund`, `processOrderInquiryRefund`, `proposeKeepItemWithPartialRefund`. Listing fees: `createListing`, `relistListing`, `updateListing` (paid upgrades) and `createSecondChanceListing`. An order or a purchase that is cancelled can give money back too: `createOrderCancellation`, `approveContractCancellation`, `createItemCommitmentCancellation`, `createPurchaseQuoteCancellation`. `createListing` with `options: .init(operationMode: .validate)` makes no listing.
+
 ## Products
 
 - `Ebay Graph` (library)
@@ -80,5 +84,4 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 ## Notice
 
-- **These calls can spend or move a user's money.** Buying: `commitToPurchase`, `makeOffer`, `acceptOffer`, `counterOffer`. Refunds: `processReturnRefund`, `processOrderInquiryRefund`, `proposeKeepItemWithPartialRefund`. Listing fees: `createListing`, `relistListing`, `updateListing` (paid upgrades) and `createSecondChanceListing`. An order or a purchase that is cancelled can give money back too: `createOrderCancellation`, `approveContractCancellation`, `createItemCommitmentCancellation`, `createPurchaseQuoteCancellation`. `createListing` with `options: .init(operationMode: .validate)` makes no listing.
 - eBay's schema `Tests/Fixtures/eBay_Graph.graphqls` is from https://github.com/eBay/listing-management-java-sdk, Copyright 2026 eBay Inc., Apache License 2.0. `Tests/Fixtures/NOTICE.md` says more, and `Tests/Fixtures/LICENSE` holds the licence. That file keeps its own licence; the AGPL and the commercial licence cover only what this package adds. The package is independent of eBay.
